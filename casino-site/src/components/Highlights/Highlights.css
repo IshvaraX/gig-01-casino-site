@@ -1,0 +1,61 @@
+.section {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0.8rem clamp(0.85rem, 2.5vw, 1.1rem) 1rem;
+}
+
+.section-heading {
+  margin-bottom: 0.8rem;
+}
+
+.section-heading h2 {
+  font-size: 1.45rem;
+  margin: 0;
+}
+
+.compact-highlight-grid {
+  display: grid;
+  gap: 0.7rem;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.compact-highlight-card {
+  border: 2px solid var(--border-color);
+  background: var(--surface-color);
+  border-radius: 0;
+  padding: 0.8rem;
+  min-height: 100%;
+  transition: transform 180ms ease, background 180ms ease;
+}
+
+.compact-highlight-card:hover {
+  transform: translate(-3px, -3px) rotate(-1deg);
+  background: linear-gradient(135deg, var(--surface-color-2), var(--accent-pink));
+  color: #fff;
+  box-shadow: 6px 6px 0 var(--accent-cyan);
+}
+
+.perk-icon {
+  width: 2.2rem;
+  height: 2.2rem;
+  display: grid;
+  place-items: center;
+  border-radius: 0;
+  background: var(--surface-color-3);
+  color: var(--primary-color);
+  font-size: 0.95rem;
+  margin-bottom: 0.6rem;
+  border: 2px solid var(--border-color);
+}
+
+@media (max-width: 900px) {
+  .compact-highlight-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .compact-highlight-grid {
+    grid-template-columns: 1fr;
+  }
+}

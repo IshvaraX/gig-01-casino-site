@@ -23,7 +23,7 @@ const Footer = () => {
                     <FaCertificate /> Licensed and regulated for fair play.
                 </div>
             </div>
-            <p>© 2026 SilverBhai Casino. All rights reserved.</p>
+            <p>© 2026 Placeholder Casino. All rights reserved.</p>
         </footer>
     );
 }

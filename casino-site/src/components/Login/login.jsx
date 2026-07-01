@@ -21,7 +21,7 @@ const Login = ({ onLogin }) => {
   return (
     <div className="login-page">
       <div className="login-container">
-        <p className="login-eyebrow">SilverBhai Casino</p>
+        <p className="login-eyebrow">Placeholder Casino</p>
         <h2>Welcome back, player</h2>
         <p className="login-text">Log in to access your wallet, rewards, and the full casino lobby.</p>
         <form onSubmit={handleSubmit}>

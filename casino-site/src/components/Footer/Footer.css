@@ -4,7 +4,7 @@ footer, .footer {
   padding: 2rem 1.5rem;
   text-align: center;
   font-size: .95rem;
-  border-top: 1px solid rgba(43, 43, 43, .08);
+  border-top: 2px solid var(--border-color);
 }
 
 footer .footer-links,
@@ -50,8 +50,9 @@ footer .footer-security,
   justify-content: center;
   flex-wrap: wrap;
   gap: .75rem;
-  background: rgba(63, 168, 154, .08);
-  border-radius: .75rem;
+  background: var(--surface-color);
+  border: 2px solid var(--border-color);
+  border-radius: 0;
   padding: .85rem 1rem;
 }
 

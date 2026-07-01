@@ -1,0 +1,60 @@
+.sidebar {
+  display: none;
+  position: sticky;
+  top: 5.6rem;
+  align-self: start;
+  background: var(--surface-color);
+  border: 2px solid var(--border-color);
+  border-radius: 0;
+  padding: 0.75rem;
+  flex-direction: column;
+  gap: 0.3rem;
+  min-height: 220px;
+  box-shadow: 6px 6px 0 var(--accent-pink);
+  animation: sidebarSlide 480ms ease both;
+  z-index: 10;
+}
+
+.sidebar.open {
+  display: flex;
+}
+
+.sidebar h3 {
+  font-size: 1rem;
+  margin-bottom: 0.2rem;
+}
+
+.sidebar a {
+  text-decoration: none;
+  color: var(--secondary-color);
+  padding: 0.55rem 0.7rem;
+  border-radius: 0;
+  border: 1px solid transparent;
+  transition: all 180ms ease;
+  font-weight: 700;
+}
+
+.sidebar a:hover {
+  background: var(--accent-cyan);
+  border-color: var(--border-color);
+  transform: translateX(4px) scale(1.02);
+  box-shadow: 4px 4px 0 var(--surface-color-2);
+}
+
+@keyframes sidebarSlide {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 900px) {
+  .sidebar {
+    position: static;
+    margin-bottom: 0.75rem;
+  }
+}
