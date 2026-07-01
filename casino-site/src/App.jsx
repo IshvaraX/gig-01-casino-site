@@ -1,14 +1,12 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import {
   FaBars,
-  FaBitcoin,
   FaDice,
   FaGamepad,
   FaGift,
   FaRocket,
   FaSearch,
   FaShieldAlt,
-  FaStar,
   FaTrophy,
   FaWallet,
 } from 'react-icons/fa';
@@ -18,9 +16,9 @@ import Footer from './components/Footer/Footer';
 
 const siteContent = {
   hero: {
-    eyebrow: 'Trusted online casino',
-    title: 'Play smart. Win calmly.',
-    description: 'A clean, secure casino experience built for future backend integrations and simple content updates.',
+    eyebrow: 'Casino overview',
+    title: 'Simple browsing experience',
+    description: 'A minimal layout for game discovery, account access, and future backend integration.',
     stats: [
       { value: '24/7', label: 'Support' },
       { value: '1.2k+', label: 'Players online' },
@@ -30,18 +28,18 @@ const siteContent = {
   games: [
     {
       title: 'Golden Dragon',
+      image: 'https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=900&q=80',
       tag: 'Hot slot',
-      desc: 'Balanced gameplay with quick rounds and rewarding bonus features.',
     },
     {
       title: 'Royal Roulette',
+      image: 'https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=900&q=80',
       tag: 'Live table',
-      desc: 'Simple, elegant table play with real-time dealer interaction.',
     },
     {
       title: 'Jackpot Blitz',
+      image: 'https://images.unsplash.com/photo-1559526324-4b87b5e36e44?auto=format&fit=crop&w=900&q=80',
       tag: 'Progressive',
-      desc: 'A lightweight jackpot experience with clear reward tracking.',
     },
   ],
   categories: [
@@ -70,6 +68,17 @@ const siteContent = {
 
 const App = () => {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [searchTerm, setSearchTerm] = useState('');
+
+  const filteredGames = useMemo(() => {
+    const term = searchTerm.trim().toLowerCase();
+    if (!term) return siteContent.games;
+
+    return siteContent.games.filter((game) =>
+      [game.title, game.tag, game.desc].some((value) => value.toLowerCase().includes(term))
+    );
+  }, [searchTerm]);
 
   if (!isLoggedIn) {
     return <Login onLogin={() => setIsLoggedIn(true)} />;
@@ -80,7 +89,7 @@ const App = () => {
       <header className="hero-section">
         <nav className="top-nav">
           <div className="top-nav-left">
-            <button className="icon-button" aria-label="Open menu">
+            <button className="icon-button" aria-label="Open menu" onClick={() => setMenuOpen((value) => !value)}>
               <FaBars />
             </button>
             <div className="brand">SilverBhai</div>
@@ -89,56 +98,65 @@ const App = () => {
           <div className="top-nav-center">
             <label className="search-box" htmlFor="game-search">
               <FaSearch />
-              <input id="game-search" placeholder="Search games, tables, bonuses" />
+              <input
+                id="game-search"
+                value={searchTerm}
+                onChange={(event) => setSearchTerm(event.target.value)}
+                placeholder="Search games, tables, bonuses"
+              />
             </label>
           </div>
 
           <div className="top-nav-right">
             <button className="wallet-pill" type="button">
-              <FaWallet /> Balance: $2,480.00
+              <FaWallet /> Wallet
             </button>
           </div>
         </nav>
 
-        <nav className="info-nav" aria-label="Basic info">
-          <a href="#games">Home</a>
-          <a href="#games">Live Casino</a>
-          <a href="#games">Slots</a>
-          <a href="#offers">Promotions</a>
-          <a href="#security">VIP</a>
-        </nav>
+        <div className="hero-shell">
+          <aside className={`sidebar ${menuOpen ? 'open' : ''}`}>
+            <h3>Casino Menu</h3>
+            <a href="#games">Home</a>
+            <a href="#games">Live Casino</a>
+            <a href="#games">Slots</a>
+            <a href="#offers">Promotions</a>
+            <a href="#security">VIP</a>
+          </aside>
 
-        <div className="hero-grid">
-          <div className="hero-copy">
-            <p className="eyebrow">{siteContent.hero.eyebrow}</p>
-            <h1>{siteContent.hero.title}</h1>
-            <p className="hero-text">{siteContent.hero.description}</p>
-            <div className="hero-actions">
-              <a className="button primary" href="#offers">Claim bonus</a>
-              <a className="button secondary" href="#games">Explore games</a>
+          <div className="hero-main">
+            <div className="hero-copy">
+              <p className="eyebrow">{siteContent.hero.eyebrow}</p>
+              <h1>{siteContent.hero.title}</h1>
+              <p className="hero-text">{siteContent.hero.description}</p>
+              <div className="hero-actions">
+                <a className="button primary" href="#offers">View offers</a>
+                <a className="button secondary" href="#games">Browse games</a>
+              </div>
             </div>
-            <div className="hero-stats">
-              {siteContent.hero.stats.map((stat) => (
-                <div key={stat.label}>
-                  <strong>{stat.value}</strong>
-                  <span>{stat.label}</span>
+
+            <div className="hero-game-panel">
+              <div className="panel-heading">
+                <div>
+                  <p className="eyebrow">Featured</p>
+                  <h2>All Games</h2>
                 </div>
-              ))}
-            </div>
-          </div>
+                <span className="panel-count">{filteredGames.length} games</span>
+              </div>
 
-          <div className="hero-card">
-            <div className="hero-card-badge">
-              <FaTrophy /> Live jackpot
+              <div className="games-grid">
+                {filteredGames.map((game) => (
+                  <article className="game-card" key={game.title}>
+                    <img className="game-image" src={game.image} alt={game.title} />
+                    <div className="game-card-body">
+                      <span className="game-tag">{game.tag}</span>
+                      <h3>{game.title}</h3>
+                      <a className="play-button" href="#offers">Play now</a>
+                    </div>
+                  </article>
+                ))}
+              </div>
             </div>
-            <div className="hero-card-amount">$2.4M</div>
-            <p>Clear reward tracking and smooth account flows for future backend upgrades.</p>
-            <ul>
-              <li><FaStar /> Daily free spins</li>
-              <li><FaBitcoin /> Crypto withdrawals</li>
-              <li><FaShieldAlt /> Secure account access</li>
-            </ul>
-            <a className="button primary full" href="#offers">Start playing</a>
           </div>
         </div>
       </header>
@@ -147,15 +165,17 @@ const App = () => {
         <section className="section" id="games">
           <div className="section-heading">
             <p className="eyebrow">Featured games</p>
-            <h2>Top picks for tonight</h2>
+            <h2>Top picks</h2>
           </div>
           <div className="games-grid">
             {siteContent.games.map((game) => (
               <article className="game-card" key={game.title}>
-                <span className="game-tag">{game.tag}</span>
-                <h3>{game.title}</h3>
-                <p>{game.desc}</p>
-                <a href="#offers">Play now</a>
+                <img className="game-image" src={game.image} alt={game.title} />
+                <div className="game-card-body">
+                  <span className="game-tag">{game.tag}</span>
+                  <h3>{game.title}</h3>
+                  <a className="play-button" href="#offers">Play now</a>
+                </div>
               </article>
             ))}
           </div>
@@ -180,21 +200,21 @@ const App = () => {
         <section className="section promo-section" id="offers">
           <div className="promo-card">
             <p className="eyebrow">Welcome bonus</p>
-            <h2>Get up to $500 + 200 free spins</h2>
-            <p>Simple bonus logic and clean UI blocks that can be connected to a rewards API later.</p>
-            <a className="button primary" href="#">Join now</a>
+            <h2>Current promotions</h2>
+            <p>Current offers are listed here and can be updated from a backend later.</p>
+            <a className="button primary" href="#">View offers</a>
           </div>
           <div className="promo-card alt">
             <p className="eyebrow">Weekly rewards</p>
-            <h2>Cashback every Friday</h2>
-            <p>Easy-to-update promo content for future admin management and content feeds.</p>
+            <h2>Weekly rewards</h2>
+            <p>Promotions and rewards can be managed from a simple admin or API source.</p>
           </div>
         </section>
 
         <section className="section" id="security">
           <div className="section-heading">
             <p className="eyebrow">Why players trust us</p>
-            <h2>Built for simple, safe, and scalable play</h2>
+            <h2>Built for simple, safe, and scalable use</h2>
           </div>
           <div className="perks-grid">
             {siteContent.benefits.map((benefit) => (
