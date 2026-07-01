@@ -10,6 +10,9 @@
   --surface-color-1: #df3a3a;
   --surface-color-2: #8e11bc;
   --surface-color-3: #ecff1a;
+  --surface-color-4: #8cff3f;
+  --surface-color-5: #ff3636;
+  --surface-color-6: #31e7bf;
   --accent-cyan: #2ef2ff;
   --accent-pink: #ff4fd8;
 }
@@ -493,6 +496,76 @@ body {
   border: 2px solid var(--border-color);
 }
 
+.ad-slot {
+  display: grid;
+  gap: 0.4rem;
+  padding: 0.85rem 0.95rem;
+  border: 2px solid var(--border-color);
+  background: var(--surface-color-3);
+  color: var(--text-color);
+  box-shadow: 6px 6px 0 var(--accent-pink);
+}
+
+.ad-slot--embedded {
+  margin-top: 0.2rem;
+}
+
+.ad-slot h3 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.ad-slot p {
+  margin: 0;
+  color: var(--muted-color);
+}
+
+.ad-popup-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 50;
+}
+
+.ad-popup-card {
+  position: fixed;
+  width: min(320px, calc(100vw - 2rem));
+  padding: 1rem;
+  border: 2px solid var(--border-color);
+  background: var(--surface-color-2);
+  color: #fff;
+  box-shadow: 10px 10px 0 var(--border-color);
+  pointer-events: auto;
+}
+
+.ad-popup-card--popup-1 {
+  top: 5rem;
+  right: 1rem;
+}
+
+.ad-popup-card--popup-2 {
+  bottom: 6rem;
+  right: 1rem;
+}
+
+.ad-popup-card--popup-3 {
+  top: 50%;
+  left: 1rem;
+  transform: translateY(-50%);
+}
+
+.ad-slot__close {
+  position: absolute;
+  top: 0.45rem;
+  right: 0.45rem;
+  border: 2px solid var(--border-color);
+  background: var(--surface-color);
+  color: var(--text-color);
+  width: 2rem;
+  height: 2rem;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
 
 .compact-highlight-card {
   min-height: 100%;
