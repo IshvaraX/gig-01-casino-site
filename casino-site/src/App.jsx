@@ -7,6 +7,7 @@ import TopNav from './components/TopNav/TopNav';
 import Sidebar from './components/Sidebar/Sidebar';
 import GameGrid from './components/GameGrid/GameGrid';
 import Highlights from './components/Highlights/Highlights';
+import GameDetailPage from './components/GameDetailPage/GameDetailPage';
 
 const siteContent = {
   hero: {
@@ -77,8 +78,9 @@ const siteContent = {
 
 const App = () => {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
-  const [menuOpen, setMenuOpen] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(true);
   const [searchTerm, setSearchTerm] = useState('');
+  const [selectedGame, setSelectedGame] = useState(null);
 
   const filteredGames = useMemo(() => {
     const term = searchTerm.trim().toLowerCase();
@@ -107,24 +109,30 @@ const App = () => {
           <Sidebar menuOpen={menuOpen} />
 
           <div className="hero-main">
-            <section className="hero-section-inner">
-              <div className="hero-copy">
-                <p className="eyebrow">{siteContent.hero.eyebrow}</p>
-                <h1>{siteContent.hero.title}</h1>
-                <p className="hero-text">{siteContent.hero.description}</p>
-                <div className="hero-actions">
-                  <a className="button primary" href="#offers">View offers</a>
-                  <a className="button secondary" href="#games">Browse games</a>
+            {selectedGame ? (
+              <section className="hero-section-inner">
+                <GameDetailPage game={selectedGame} onBack={() => setSelectedGame(null)} />
+              </section>
+            ) : (
+              <section className="hero-section-inner">
+                <div className="hero-copy">
+                  <p className="eyebrow">{siteContent.hero.eyebrow}</p>
+                  <h1>{siteContent.hero.title}</h1>
+                  <p className="hero-text">{siteContent.hero.description}</p>
+                  <div className="hero-actions">
+                    <a className="button primary" href="#offers">View offers</a>
+                    <a className="button secondary" href="#games">Browse games</a>
+                  </div>
                 </div>
-              </div>
 
-              <div className="marquee" aria-hidden="true">
-                <span>NEW RELEASES • JACKPOT RUSH • LIVE TABLES • BONUS BOOST • </span>
-                <span>NEW RELEASES • JACKPOT RUSH • LIVE TABLES • BONUS BOOST • </span>
-              </div>
+                <div className="marquee" aria-hidden="true">
+                  <span>NEW RELEASES • JACKPOT RUSH • LIVE TABLES • BONUS BOOST • </span>
+                  <span>NEW RELEASES • JACKPOT RUSH • LIVE TABLES • BONUS BOOST • </span>
+                </div>
 
-              <GameGrid games={filteredGames} />
-            </section>
+                <GameGrid games={filteredGames} onSelectGame={setSelectedGame} />
+              </section>
+            )}
 
             <Highlights categories={siteContent.categories} benefits={siteContent.benefits} />
             <Footer />

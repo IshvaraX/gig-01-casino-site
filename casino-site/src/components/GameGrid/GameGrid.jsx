@@ -1,6 +1,6 @@
 import './GameGrid.css';
 
-const GameGrid = ({ games }) => {
+const GameGrid = ({ games, onSelectGame }) => {
   return (
     <div className="hero-game-panel" id="games">
       <div className="panel-heading">
@@ -19,7 +19,9 @@ const GameGrid = ({ games }) => {
               <span className="game-tag">{game.tag}</span>
               <h3>{game.title}</h3>
               <p>{game.desc ?? 'Fresh picks for every mood.'}</p>
-              <a className="play-button" href="#offers">Play now</a>
+              <button className="play-button" type="button" onClick={() => onSelectGame?.(game)}>
+                Play now
+              </button>
             </div>
           </article>
         ))}

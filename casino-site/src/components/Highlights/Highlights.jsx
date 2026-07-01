@@ -1,4 +1,4 @@
-import { FaDice, FaGamepad, FaGift, FaRocket, FaShieldAlt, FaTrophy } from 'react-icons/fa';
+
 import './Highlights.css';
 
 const Highlights = ({ categories, benefits }) => {
