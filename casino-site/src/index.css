@@ -1,0 +1,27 @@
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+:root {
+  --primary-color: #b8872f;
+  --secondary-color: #2f3b46;
+  --background-color: #f5f2eb;
+  --text-color: #171717;
+  --border-color: #e6dfd4;
+}
+
+html {
+  background-color: var(--background-color);
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--background-color);
+  color: var(--text-color);
+}
+
+a {
+  color: inherit;
+}
